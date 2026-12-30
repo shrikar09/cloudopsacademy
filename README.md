@@ -28,6 +28,21 @@ docker compose down
 
 Only the loopback gateway is published. The local MongoDB container is intentionally isolated and unauthenticated for disposable development data. Never expose this Compose stack to the public internet. AWS billing is not involved. The compose configuration is supplied as a local development alternative to EKS; the full distributed stack needs a Docker-capable environment to run.
 
+### Local Compose request flow
+
+```mermaid
+flowchart TD
+  Browser["Browser on localhost:8080"] --> Gateway["Nginx serves the frontend at /"]
+  Gateway -->|/api/auth/| Auth["Authentication service"]
+  Gateway -->|/api/courses| Catalogue["Catalogue service"]
+  Gateway -->|/api/enrolments| Enrolment["Enrolment service"]
+  Auth --> Mongo["MongoDB with a named volume"]
+  Catalogue --> Mongo
+  Enrolment --> Mongo
+```
+
+Nginx is the only service with a published host port. The three APIs share MongoDB on the Compose network, and the named volume retains demo progress across container restarts.
+
 ## Architecture
 
 ```mermaid
