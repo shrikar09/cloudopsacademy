@@ -14,6 +14,20 @@ npm start
 
 Open http://localhost:8080. Use a throwaway username and unique demo password. Data resets when the demo process restarts. Do not use real personal data or passwords reused elsewhere.
 
+## Zero-cost distributed demo
+
+If Docker Desktop or Docker Engine with Compose is already installed, run the three services, a local MongoDB database and a reverse proxy without any cloud resources:
+
+```bash
+docker compose up --build -d
+# Open http://localhost:8080
+docker compose logs -f
+# Stop containers (preserves local progress):
+docker compose down
+```
+
+Only the loopback gateway is published. The local MongoDB container is intentionally isolated and unauthenticated for disposable development data. Never expose this Compose stack to the public internet. AWS billing is not involved. The compose configuration is supplied as a local development alternative to EKS; the full distributed stack needs a Docker-capable environment to run.
+
 ## Architecture
 
 ```mermaid

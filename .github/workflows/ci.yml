@@ -24,3 +24,18 @@ jobs:
           severity: CRITICAL
           exit-code: '1'
           ignore-unfixed: true
+  distributed-demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start local service stack
+        run: docker compose up --build -d
+      - name: Verify gateway, authentication and MongoDB progress
+        run: bash ci/compose-smoke.sh
+      - name: Collect service diagnostics
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Tear down CI stack
+        if: always()
+        run: docker compose down -v

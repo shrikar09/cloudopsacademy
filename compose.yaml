@@ -1,0 +1,46 @@
+# Local-only distributed demonstration. Do not expose this stack publicly.
+x-api: &api
+  build: .
+  environment: &env
+    NODE_ENV: development
+    MONGODB_URI: mongodb://mongo:27017/cloudopsacademy
+    APP_ORIGIN: http://localhost:8080
+  depends_on:
+    mongo:
+      condition: service_healthy
+  restart: unless-stopped
+services:
+  mongo:
+    image: mongo:8
+    volumes:
+      - academy-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  auth:
+    <<: *api
+    environment:
+      <<: *env
+      SERVICE_ROLE: auth
+  catalogue:
+    <<: *api
+    environment:
+      <<: *env
+      SERVICE_ROLE: catalog
+  enrolment:
+    <<: *api
+    environment:
+      <<: *env
+      SERVICE_ROLE: enrolment
+  gateway:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+      - ./ci/local-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [auth, catalogue, enrolment]
+volumes:
+  academy-data:
