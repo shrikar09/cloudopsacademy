@@ -1,0 +1,10 @@
+output "cluster_name" { value = aws_eks_cluster.main.name }
+output "ecr_repository" { value = aws_ecr_repository.app.repository_url }
+output "frontend_bucket" { value = aws_s3_bucket.frontend.bucket }
+output "cloudfront_id" { value = aws_cloudfront_distribution.frontend.id }
+output "cloudfront_domain" { value = aws_cloudfront_distribution.frontend.domain_name }
+output "ecs_cluster" { value = aws_ecs_cluster.ci.arn }
+output "agent_security_group" { value = aws_security_group.agents.id }
+output "private_subnets" { value = aws_subnet.private[*].id }
+output "jenkins_instance_id" { value = try(aws_instance.jenkins[0].id,null) }
+output "agent_task_definition" { value = try(aws_ecs_task_definition.agent[0].arn,null) }

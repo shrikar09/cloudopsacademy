@@ -1,2 +1,72 @@
-# cloudops-academy
-Cloud learning platform with automated AWS infrastructure, containerised services and CI/CD.
+# CloudOps Academy
+
+A cloud engineering learning platform and an AWS deployment reference implementation. The application supports an original course catalogue, username-based registration, sign-in, enrolments and lesson-completion tracking. This is a portfolio demonstration, not an accredited learning service; the courses contain outlines rather than full instructional materials.
+
+## Run locally
+
+Requires Node.js 22+. The default demonstration uses in-memory storage; no AWS account or database is required.
+
+```bash
+npm run check
+npm test
+npm start
+```
+
+Open http://localhost:8080. Use a throwaway username and unique demo password. Data resets when the demo process restarts. Do not use real personal data or passwords reused elsewhere.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[Browser] --> CF[CloudFront]
+  CF -->|static files| S3[Private S3 origin]
+  CF -->|/api/* no cache| ALB[HTTPS application load balancer]
+  ALB --> AUTH[Authentication service]
+  ALB --> CAT[Catalogue service]
+  ALB --> ENR[Enrolment service]
+  subgraph EKS[Amazon EKS private node groups]
+    AUTH
+    CAT
+    ENR
+  end
+  AUTH --> DB[(MongoDB Atlas)]
+  CAT --> DB
+  ENR --> DB
+  G[GitHub] --> J[Jenkins controller on EC2]
+  J --> ECS[On-demand ECS Fargate agents]
+  ECS --> TF[Terraform plan and approved apply]
+  TF --> EKS
+  TF --> S3
+  ECS --> S3
+  G --> CI[GitHub Actions tests and image scan]
+  CI -. release image .-> ECR[Amazon ECR]
+  ECR --> EKS
+```
+
+The single application image has three separately deployable roles: authentication, catalogue and enrolment. Local and Render demonstrations run all routes in one process. An AWS deployment uses MongoDB Atlas so sessions and progress are shared across replicas. Passwords are salted and hashed with scrypt; session tokens are hashed in storage and delivered in HttpOnly cookies.
+
+## Repository structure
+
+- `src/`: API services and storage adapters
+- `public/`: responsive HTML/CSS/JavaScript frontend
+- `test/`: API integration tests
+- `Dockerfile`: non-root runtime image
+- `infra/aws/`: Terraform VPC, EKS, ECR, S3, CloudFront, DNS and ECS build-agent infrastructure
+- `k8s/`: workload, ClusterIP, ALB ingress, resource limits, readiness and autoscaling definitions
+- `Jenkinsfile`: validate, gated infrastructure apply and frontend distribution pipeline
+- `ci/`: Jenkins agent image and backend deployment script
+- `docs/aws-runbook.md`: AWS deployment and cleanup instructions
+
+## Deployment modes
+
+| Mode | Application | Persistence | Status |
+|---|---|---|---|
+| Local | One Node.js HTTP process | In memory | Tested using Node integration tests |
+| Render demo | Same application | In memory; resets on restart | Intended public demo |
+| AWS reference | S3 + CloudFront + EKS + ALB | MongoDB Atlas | Infrastructure and manifests supplied; requires cloud configuration, plan review and live validation |
+
+The AWS environment incurs charges for EKS, EC2 nodes, NAT gateway, load balancer, logs and other resources. Do not run Terraform apply merely to inspect the project. See the runbook for staged setup and teardown. No real cloud credentials or account IDs are committed.
+
+## Security and operational notes
+
+The example uses private Kubernetes nodes, restricted cluster administrative CIDRs, encrypted storage, immutable container tags and private S3 with CloudFront origin access control. The demo rate limiter is process-local; for production add distributed rate limiting, WAF, centralised observability, backup and retention policies, scoped service identities and independent security review. No claims are made of a production AWS deployment.

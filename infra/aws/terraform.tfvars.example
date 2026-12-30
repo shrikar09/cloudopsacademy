@@ -1,0 +1,9 @@
+region = "eu-west-2"
+environment = "dev"
+# Replace documentation address with your trusted egress CIDR.
+admin_cidrs = ["203.0.113.5/32"]
+# Optional: supply your own issued ACM certificate, Route 53 hosted zone and domain.
+# domain_name = "learn.example.com"
+# hosted_zone_id = "Z..."
+# cloudfront_certificate_arn = "arn:aws:acm:us-east-1:ACCOUNT:certificate/ID"
+# api_origin_domain = "api.example.com"
