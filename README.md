@@ -43,6 +43,10 @@ flowchart TD
 
 Nginx is the only service with a published host port. The three APIs share MongoDB on the Compose network, and the named volume retains demo progress across container restarts.
 
+## Free Vercel portfolio demo
+
+A static build is configured for Vercel Hobby hosting. Run `npm run build:demo` to generate `dist/`. The Vercel build serves the original responsive catalogue and lesson tracker, with password-free demo profiles and local browser storage. This mode deliberately does not simulate server-side authentication or deploy the AWS backend; the Node.js, MongoDB, Docker and Kubernetes implementation remains available in the repository. It is intended for personal portfolio use only.
+
 ## Architecture
 
 ```mermaid

@@ -9,3 +9,5 @@ node_modules/
 !*.tfvars.example
 coverage/
 .DS_Store
+
+dist/
