@@ -2,6 +2,10 @@
 
 A cloud engineering learning platform and an AWS deployment reference implementation. The application supports an original course catalogue, username-based registration, sign-in, enrolments and lesson-completion tracking. This is a portfolio demonstration, not an accredited learning service; the courses contain outlines rather than full instructional materials.
 
+**[Open the live Vercel demo](https://cloudopsacademy.vercel.app/)** · [GitHub Actions](https://github.com/shrikar09/cloudopsacademy/actions)
+
+The public demo uses browser-local progress, while the full Node.js/MongoDB application is available for local development. The AWS infrastructure is a reference implementation and has not been provisioned.
+
 ## Run locally
 
 Requires Node.js 22+. The default demonstration uses in-memory storage; no AWS account or database is required.
@@ -95,7 +99,7 @@ The single application image has three separately deployable roles: authenticati
 | Mode | Application | Persistence | Status |
 |---|---|---|---|
 | Local | One Node.js HTTP process | In memory | Tested using Node integration tests |
-| Render demo | Same application | In memory; resets on restart | Intended public demo |
+| Vercel portfolio demo | Static responsive frontend | Browser-local profiles and progress | [Live](https://cloudopsacademy.vercel.app/) |
 | AWS reference | S3 + CloudFront + EKS + ALB | MongoDB Atlas | Infrastructure and manifests supplied; requires cloud configuration, plan review and live validation |
 
 The AWS environment incurs charges for EKS, EC2 nodes, NAT gateway, load balancer, logs and other resources. Do not run Terraform apply merely to inspect the project. See the runbook for staged setup and teardown. No real cloud credentials or account IDs are committed.
