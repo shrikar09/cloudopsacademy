@@ -1,0 +1,85 @@
+{
+  "target": "https://cloudopsacademy.vercel.app",
+  "observed_at_utc": "2026-12-31T00:16:36.087164+00:00",
+  "rounds": 3,
+  "requests": 9,
+  "passing": 9,
+  "success_rate": 1.0,
+  "median_ms": 3044.1,
+  "p95_ms": 4196.4,
+  "scope": "one probe location; elapsed time includes network and proxy overhead; no stress test, long-term SLA, or AWS backend claim",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 2229,
+      "sha256": "e2acb257d5a01f2e0c003696a77f38746b328f2eefa28c8d871436d6bdba7f29",
+      "expected_content": true,
+      "elapsed_ms": 4196.4
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 7840,
+      "sha256": "599eb2430557538a6ef09310fbf91e5a75705206cd2450c8e2072d902fa24e19",
+      "expected_content": true,
+      "elapsed_ms": 3825.5
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 7013,
+      "sha256": "ef998989e522ba0aa4982fd8dc208dc17f4b3d8ae2cc8739ba2941853c199654",
+      "expected_content": true,
+      "elapsed_ms": 3319.6
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 2229,
+      "sha256": "e2acb257d5a01f2e0c003696a77f38746b328f2eefa28c8d871436d6bdba7f29",
+      "expected_content": true,
+      "elapsed_ms": 2760.3
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 7840,
+      "sha256": "599eb2430557538a6ef09310fbf91e5a75705206cd2450c8e2072d902fa24e19",
+      "expected_content": true,
+      "elapsed_ms": 3287.9
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 7013,
+      "sha256": "ef998989e522ba0aa4982fd8dc208dc17f4b3d8ae2cc8739ba2941853c199654",
+      "expected_content": true,
+      "elapsed_ms": 2655.4
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 2229,
+      "sha256": "e2acb257d5a01f2e0c003696a77f38746b328f2eefa28c8d871436d6bdba7f29",
+      "expected_content": true,
+      "elapsed_ms": 2944.3
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "bytes": 7840,
+      "sha256": "599eb2430557538a6ef09310fbf91e5a75705206cd2450c8e2072d902fa24e19",
+      "expected_content": true,
+      "elapsed_ms": 3044.1
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "bytes": 7013,
+      "sha256": "ef998989e522ba0aa4982fd8dc208dc17f4b3d8ae2cc8739ba2941853c199654",
+      "expected_content": true,
+      "elapsed_ms": 2744.0
+    }
+  ]
+}

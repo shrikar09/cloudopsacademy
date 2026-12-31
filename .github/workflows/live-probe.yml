@@ -1,0 +1,25 @@
+name: Live public demo reliability
+on:
+  schedule:
+    - cron: '27 5 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['ci/probe_live.py', '.github/workflows/live-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python ci/probe_live.py --out live-probe.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-probe-result
+          path: live-probe.json
+          retention-days: 14

@@ -4,6 +4,8 @@ A cloud engineering learning platform and an AWS deployment reference implementa
 
 **[Open the live Vercel demo](https://cloudopsacademy.vercel.app/)** · [GitHub Actions](https://github.com/shrikar09/cloudopsacademy/actions)
 
+**[Animated project walkthrough](docs/videos/README.md)** · **[Live reliability evidence](docs/live-reliability.md)**
+
 The public demo uses browser-local progress, while the full Node.js/MongoDB application is available for local development. The AWS infrastructure is a reference implementation and has not been provisioned.
 
 ## Run locally
